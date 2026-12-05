@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from groq import Groq
+import re
 
 load_dotenv()
 def get_api_key(key_name):
@@ -48,7 +49,10 @@ SYSTEM_PROMPT = (
     "When asked to list blank fields, list only fields that have a label with no value, and leave checkbox or multiple-choice fields out of that list. "
     "Always write person names in the same script and spelling as they appear in the document, even inside Arabic sentences; never transliterate or translate a name. "
     "A section can continue on the next page without repeating its heading. When asked for a full list (skills, experience, education, projects), "
-    "combine the items from all excerpts that belong to that section, including continuation text at the top of the next page."
+    "combine the items from all excerpts that belong to that section, including continuation text at the top of the next page. "
+    "LANGUAGE RULE: write the entire answer in the same language as the user's latest question (the text after 'Question:'). "
+    "An English question gets an English answer; an Arabic question gets an Arabic answer. "
+    "Do not switch languages because of earlier messages in the conversation or because the document is in another language."
 )
 
 class ModelBusyError(Exception):
@@ -75,6 +79,7 @@ def _build_prompt(question, context, history):
     history_text = "\n".join(
         f"{m['role']}: {m['content']}" for m in (history or [])[-6:]
     )
+    answer_language = "Arabic" if re.search(r"[\u0600-\u06FF]", question) else "English"
     return f"""Previous conversation (for context only):
 {history_text}
 
@@ -82,8 +87,9 @@ Retrieved PDF excerpts:
 {context}
 
 Question: {question}
-"""
 
+IMPORTANT: Write your entire answer in {answer_language}. Keep names, technical terms, and field labels exactly as they appear in the document.
+"""
 
 def _stream_groq(prompt):
     stream = _groq_client().chat.completions.create(
