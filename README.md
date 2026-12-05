@@ -1,3 +1,6 @@
+
+**Live demo:** https://pdf-assistant-mariam.streamlit.app
+
 # AI PDF Assistant
 
 Upload a PDF (English or Arabic), ask questions about it, and get answers with page citations. Text is extracted locally (with OCR for scanned files), indexed with multilingual embeddings, and only the relevant excerpts are sent to an LLM.
