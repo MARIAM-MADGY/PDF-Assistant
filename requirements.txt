@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+streamlit>=1.40.0
+google-genai
+groq
+pypdf
+python-dotenv
+sentence-transformers
+numpy
+pypdfium2
+pytesseract
+Pillow
