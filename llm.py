@@ -88,8 +88,7 @@ Retrieved PDF excerpts:
 
 Question: {question}
 
-IMPORTANT: Write your entire answer in {answer_language}. Keep names, technical terms, and field labels exactly as they appear in the document.
-"""
+IMPORTANT: Write your entire answer in {answer_language}. Keep names, technical terms, and field labels exactly as they appear in the document. Never transliterate or translate a person's name: write it with the same letters used in the document (for example "Mariam Magdy", never in Arabic letters)."""
 
 def _stream_groq(prompt):
     stream = _groq_client().chat.completions.create(
