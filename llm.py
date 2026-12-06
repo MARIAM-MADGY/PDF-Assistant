@@ -98,13 +98,20 @@ def _stream_groq(prompt):
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": prompt},
         ],
-        max_tokens=1500,
+        max_tokens=3000,
+        reasoning_effort="low",
         stream=True,
     )
+    finish_reason = None
     for chunk in stream:
-        text = chunk.choices[0].delta.content
+        choice = chunk.choices[0]
+        text = choice.delta.content
         if text:
             yield text
+        if choice.finish_reason:
+            finish_reason = choice.finish_reason
+    if finish_reason == "length":
+        yield "\n\n_(The answer was cut off because it reached the length limit. Ask me to continue.)_"
 
 
 def _stream_gemini(prompt, model):
