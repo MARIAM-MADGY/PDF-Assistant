@@ -119,3 +119,4 @@ The first run downloads the embedding model (about 470 MB) and can take a few mi
 - Checkbox and radio-button selections drawn as graphics are not visible in extracted text, so the app cannot tell which option is selected.
 - Hyperlinks hidden behind words (for example "LinkedIn") appear as plain text without the URL.
 - A list that continues across a page break (for example a skills section) can be reported incompletely.
+- Arabic OCR quality varies on decorative fonts or low-quality scans.
